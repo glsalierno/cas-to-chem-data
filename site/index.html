@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAS to Chem Data — PubChem lookups of chemical identifiers and toxicology fields</title>
+  <meta name="description" content="Python scripts that fetch chemical identifiers and toxicology fields from PubChem using CAS numbers or compound names.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main">CAS to Chem Data</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#workflow">How it works</a></li>
+          <li><a href="#docs">Documentation</a></li>
+          <li><a href="#cite">Citation</a></li>
+          <li><a href="https://github.com/glsalierno/cas-to-chem-data">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <div class="wrap intro-grid solo">
+        <div>
+          <p class="release-line"><a class="version" href="https://github.com/glsalierno/cas-to-chem-data/releases/tag/PubChem_retrieve">v1.0.0</a></p>
+          <h1 id="title">CAS to Chem Data</h1>
+          <p class="summary">Python scripts that fetch chemical identifiers and toxicology fields from <strong>PubChem</strong> using CAS numbers or compound names.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#download">Get the code</a>
+            <a class="btn" href="https://github.com/glsalierno/cas-to-chem-data#readme">Read the docs</a>
+            <a class="btn" href="https://github.com/glsalierno/cas-to-chem-data">View source</a>
+          </div>
+          <p class="intro-meta">Python 3.6 or later · Scripts live on dedicated branches · Boost Software License 1.0</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Latest release · February 3, 2026</p>
+          <h2 id="download-title">Get CAS to Chem Data v1.0.0</h2>
+          <p>The release has no separate download files, so the source archives are the release downloads.</p>
+        </div>
+        <div class="cards">
+          <article class="cardlet featured">
+            <p class="tag">Recommended</p>
+            <h3>Source .zip</h3>
+            <p>GitHub source archive for the PubChem_retrieve tag.</p>
+            <p class="card-end"><a href="https://github.com/glsalierno/cas-to-chem-data/archive/refs/tags/PubChem_retrieve.zip">Download source .zip →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">Source release</p>
+            <h3>Source .tar.gz</h3>
+            <p>The same PubChem_retrieve source as a gzip-compressed archive.</p>
+            <p class="card-end"><a href="https://github.com/glsalierno/cas-to-chem-data/archive/refs/tags/PubChem_retrieve.tar.gz">Download source .tar.gz →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">Repository</p>
+            <h3>Clone with git</h3>
+            <p>Clone the repository, then check out the branch that holds the script.</p>
+            <p class="card-end"><a href="https://github.com/glsalierno/cas-to-chem-data">Open the repository →</a></p>
+          </article>
+        </div>
+        <p class="note"><a href="https://github.com/glsalierno/cas-to-chem-data/releases/tag/PubChem_retrieve">PubChem_retrieve release notes</a> · <a href="https://github.com/glsalierno/cas-to-chem-data/releases">All releases</a></p>
+
+        <div class="install" id="install">
+          <h3>Check out a script branch</h3>
+          <p>The overview and license are on <code>main</code>. The working scripts are on dedicated branches.</p>
+          <div class="commands">
+            <div class="terminal">
+              <h4>Clone and check out</h4>
+              <pre tabindex="0" role="region" aria-label="Clone and check out commands"><code>git clone https://github.com/glsalierno/cas-to-chem-data.git
+cd cas-to-chem-data
+git checkout single_PUG_pull   # or GHStox_PUG_pull</code></pre>
+            </div>
+            <div class="terminal">
+              <h4>Install dependencies</h4>
+              <pre tabindex="0" role="region" aria-label="Install dependencies commands"><code>pip install requests aiohttp openpyxl</code></pre>
+            </div>
+          </div>
+          <p class="note">Examples from the README: <code>python get_smiles.py 50-00-0</code> on <code>single_PUG_pull</code>, and <code>python get_toxinfo_by_cas7a.py 754-12-1 50-00-0</code> on <code>GHStox_PUG_pull</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-tint" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">How it works</p>
+          <h2 id="workflow-title">From a CAS number or name to PubChem data</h2>
+          <p>Single-input helpers look up identifiers. The toxicology script retrieves tox data for one or more CAS numbers.</p>
+        </div>
+        <ol class="steps steps-3">
+          <li><h3>Choose a branch</h3><p><code>single_PUG_pull</code> holds single-input helpers. <code>GHStox_PUG_pull</code> holds the toxicology script.</p></li>
+          <li><h3>Look up identifiers</h3><p>Helpers return CAS, IUPAC names, SMILES, and InChI from a compound name or CAS number.</p></li>
+          <li><h3>Retrieve toxicology fields</h3><p><code>get_toxinfo_by_cas7a.py</code> accepts CAS numbers, limits concurrency to five requests, and writes JSON and Excel output.</p></li>
+        </ol>
+        <figure class="diagram">
+          <svg class="wide" viewBox="0 0 1080 130" role="img" aria-labelledby="dg-w-t dg-w-d">
+<title id="dg-w-t">Workflow</title>
+<desc id="dg-w-d">CAS or name then Script branch then PubChem then Output</desc>
+<defs><marker id="arr-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10Z"/></marker></defs>
+<rect class="dg-main" x="10.0" y="22" width="239.5" height="86" rx="12"/>
+<text class="dg-title" x="129.8" y="58">CAS or name</text>
+<text class="dg-sub" x="129.8" y="84">Input</text>
+<path class="dg-line" d="M249.5 65 H279.5" marker-end="url(#arr-w)"/>
+<rect class="dg-box" x="283.5" y="22" width="239.5" height="86" rx="12"/>
+<text class="dg-title" x="403.2" y="58">Script branch</text>
+<text class="dg-sub" x="403.2" y="84">single_PUG_pull or GHStox_PUG_pull</text>
+<path class="dg-line" d="M523.0 65 H553.0" marker-end="url(#arr-w)"/>
+<rect class="dg-box" x="557.0" y="22" width="239.5" height="86" rx="12"/>
+<text class="dg-title" x="676.8" y="58">PubChem</text>
+<text class="dg-sub" x="676.8" y="84">Identifiers or tox data</text>
+<path class="dg-line" d="M796.5 65 H826.5" marker-end="url(#arr-w)"/>
+<rect class="dg-main" x="830.5" y="22" width="239.5" height="86" rx="12"/>
+<text class="dg-title" x="950.2" y="58">Output</text>
+<text class="dg-sub" x="950.2" y="84">Console, JSON, Excel</text>
+</svg>
+<svg class="narrow" viewBox="0 0 320 430" role="img" aria-labelledby="dg-n-t dg-n-d">
+<title id="dg-n-t">Workflow</title>
+<desc id="dg-n-d">CAS or name then Script branch then PubChem then Output</desc>
+<defs><marker id="arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10Z"/></marker></defs>
+<rect class="dg-main" x="10" y="10" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="39">CAS or name</text>
+<text class="dg-sub" x="160" y="63">Input</text>
+<path class="dg-line" d="M160 80 V111" marker-end="url(#arr-n)"/>
+<rect class="dg-box" x="10" y="115" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="144">Script branch</text>
+<text class="dg-sub" x="160" y="168">single_PUG_pull or GHStox_PUG_pull</text>
+<path class="dg-line" d="M160 185 V216" marker-end="url(#arr-n)"/>
+<rect class="dg-box" x="10" y="220" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="249">PubChem</text>
+<text class="dg-sub" x="160" y="273">Identifiers or tox data</text>
+<path class="dg-line" d="M160 290 V321" marker-end="url(#arr-n)"/>
+<rect class="dg-main" x="10" y="325" width="300" height="70" rx="12"/>
+<text class="dg-title" x="160" y="354">Output</text>
+<text class="dg-sub" x="160" y="378">Console, JSON, Excel</text>
+</svg>
+          <figcaption>Layout as described in the README.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="docs" aria-labelledby="docs-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Guides and reference</p>
+          <h2 id="docs-title">Documentation</h2>
+          <p>The overview on the default branch.</p>
+        </div>
+        <ul class="doc-list">
+          <li><a href="https://github.com/glsalierno/cas-to-chem-data#readme"><div><strong>README</strong><span>Branches, prerequisites, examples, and limitations.</span></div></a></li>
+          <li><a href="https://github.com/glsalierno/cas-to-chem-data/tree/single_PUG_pull"><div><strong>single_PUG_pull</strong><span>Single-input PubChem helpers.</span></div></a></li>
+          <li><a href="https://github.com/glsalierno/cas-to-chem-data/tree/GHStox_PUG_pull"><div><strong>GHStox_PUG_pull</strong><span>Toxicological data retrieval.</span></div></a></li>
+          <li><a href="https://github.com/glsalierno/cas-to-chem-data/blob/main/SECURITY.md"><div><strong>Security policy</strong><span>How to report a vulnerability.</span></div></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="cite" aria-labelledby="cite-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Cite this software</p>
+          <h2 id="cite-title">Citation</h2>
+        </div>
+        <div class="citation">
+          <p class="citation-note">The repository homepage points to this Zenodo concept DOI.</p>
+          <ul class="citation-links">
+            <li><span>Concept DOI (all versions)</span><a href="https://doi.org/10.5281/zenodo.18475381">10.5281/zenodo.18475381</a></li>
+            <li><span>Version DOI (v1.0.0)</span><a href="https://doi.org/10.5281/zenodo.18475382">10.5281/zenodo.18475382</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap bottom-inner">
+      <div>
+        <p class="bottom-title">CAS to Chem Data v1.0.0</p>
+        <p>Software released under the <a href="https://github.com/glsalierno/cas-to-chem-data/blob/main/LICENSE">Boost Software License 1.0</a>.</p>
+      </div>
+      <nav class="bottom-links" aria-label="Contact and project links">
+        <a href="https://github.com/glsalierno/cas-to-chem-data/issues">Contact via GitHub comment</a>
+        <a href="https://orcid.org/0000-0002-2903-0575">ORCID</a>
+        <a href="https://github.com/glsalierno/cas-to-chem-data/issues/new">Open a new issue</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
