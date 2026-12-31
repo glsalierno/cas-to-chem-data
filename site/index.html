@@ -5,8 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CAS to Chem Data — PubChem lookups of chemical identifiers and toxicology fields</title>
   <meta name="description" content="Python scripts that fetch chemical identifiers and toxicology fields from PubChem using CAS numbers or compound names.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070b12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://glsalierno.github.io/cas-to-chem-data/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CAS to Chem Data">
+  <meta property="og:title" content="CAS to Chem Data — PubChem lookups of chemical identifiers and toxicology fields">
+  <meta property="og:description" content="Python scripts that fetch chemical identifiers and toxicology fields from PubChem using CAS numbers or compound names.">
+  <meta property="og:url" content="https://glsalierno.github.io/cas-to-chem-data/">
+  <meta property="og:image" content="https://glsalierno.github.io/cas-to-chem-data/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CAS to Chem Data — PubChem lookups of chemical identifiers and toxicology fields">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CAS to Chem Data — PubChem lookups of chemical identifiers and toxicology fields">
+  <meta name="twitter:description" content="Python scripts that fetch chemical identifiers and toxicology fields from PubChem using CAS numbers or compound names.">
+  <meta name="twitter:image" content="https://glsalierno.github.io/cas-to-chem-data/assets/og-preview.png">
+  <meta name="twitter:image:alt" content="CAS to Chem Data — PubChem lookups of chemical identifiers and toxicology fields">
+  <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/pico-2.1.1.jade.min.css">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -27,6 +47,7 @@
 
   <main id="main">
     <section class="intro" aria-labelledby="title">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap intro-grid solo">
         <div>
           <p class="release-line"><a class="version" href="https://github.com/glsalierno/cas-to-chem-data/releases/tag/PubChem_retrieve">v1.0.0</a></p>
@@ -77,13 +98,13 @@
           <div class="commands">
             <div class="terminal">
               <h4>Clone and check out</h4>
-              <pre tabindex="0" role="region" aria-label="Clone and check out commands"><code>git clone https://github.com/glsalierno/cas-to-chem-data.git
+              <div class="codeblock"><button type="button" class="copy-btn" data-copy hidden aria-label="Copy Clone and check out commands">Copy</button><pre tabindex="0" role="region" aria-label="Clone and check out commands"><code>git clone https://github.com/glsalierno/cas-to-chem-data.git
 cd cas-to-chem-data
-git checkout single_PUG_pull   # or GHStox_PUG_pull</code></pre>
+git checkout single_PUG_pull   # or GHStox_PUG_pull</code></pre></div>
             </div>
             <div class="terminal">
               <h4>Install dependencies</h4>
-              <pre tabindex="0" role="region" aria-label="Install dependencies commands"><code>pip install requests aiohttp openpyxl</code></pre>
+              <div class="codeblock"><button type="button" class="copy-btn" data-copy hidden aria-label="Copy Install dependencies commands">Copy</button><pre tabindex="0" role="region" aria-label="Install dependencies commands"><code>pip install requests aiohttp openpyxl</code></pre></div>
             </div>
           </div>
           <p class="note">Examples from the README: <code>python get_smiles.py 50-00-0</code> on <code>single_PUG_pull</code>, and <code>python get_toxinfo_by_cas7a.py 754-12-1 50-00-0</code> on <code>GHStox_PUG_pull</code>.</p>
@@ -177,6 +198,19 @@ git checkout single_PUG_pull   # or GHStox_PUG_pull</code></pre>
             <li><span>Concept DOI (all versions)</span><a href="https://doi.org/10.5281/zenodo.18475381">10.5281/zenodo.18475381</a></li>
             <li><span>Version DOI (v1.0.0)</span><a href="https://doi.org/10.5281/zenodo.18475382">10.5281/zenodo.18475382</a></li>
           </ul>
+        
+          <div class="codeblock citation-bib">
+            <p class="codeblock-label" id="bibtex-label">BibTeX</p>
+            <button type="button" class="copy-btn" data-copy hidden aria-label="Copy BibTeX citation">Copy</button>
+            <pre tabindex="0" role="region" aria-labelledby="bibtex-label"><code>@software{salierno_cas_to_chem_data_2026,
+  author  = {Salierno, Gabriel},
+  title   = {{CAS to Chem Data}},
+  year    = {2026},
+  version = {1.0.0},
+  doi     = {10.5281/zenodo.18475381},
+  url     = {https://github.com/glsalierno/cas-to-chem-data}
+}</code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -195,5 +229,6 @@ git checkout single_PUG_pull   # or GHStox_PUG_pull</code></pre>
       </nav>
     </div>
   </footer>
+  <script src="site.js" defer></script>
 </body>
 </html>
