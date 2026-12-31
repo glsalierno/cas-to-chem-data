@@ -2,6 +2,8 @@
 
 Python scripts that fetch chemical identifiers and toxicology fields from [PubChem](https://pubchem.ncbi.nlm.nih.gov/) using CAS numbers or compound names. Supported lookups include SMILES, InChI, IUPAC names, CAS, and PubChem tox data.
 
+Landing page: [cas-to-chem-data site](https://glsalierno.github.io/cas-to-chem-data/) (published from `site/` once GitHub Pages is enabled).
+
 This repository keeps the **overview and license on `main`**, and keeps the working scripts on dedicated branches. Script branches are not merged into `main`.
 
 ## Branches
