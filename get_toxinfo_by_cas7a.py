@@ -1,7 +1,7 @@
 import aiohttp
 import asyncio
 import json
-from typing: List, Dict, Any
+from typing import List, Dict, Any
 import sys
 from urllib.parse import quote
 from openpyxl import Workbook
@@ -47,7 +47,7 @@ async def get_iupac_and_smiles(session: aiohttp.ClientSession, cid: int) -> Dict
         props = data['PropertyTable']['Properties'][0]
         return {
             'IUPAC': props.get('IUPACName', 'N/A'),
-            'SMILES': props.get('CanonicalSMILES', 'N/A')
+            'SMILES': props.get('CanonicalSMILES', props.get('SMILES', props.get('ConnectivitySMILES', 'N/A')))
         }
     return {'IUPAC': 'N/A', 'SMILES': 'N/A'}
 
